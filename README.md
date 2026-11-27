@@ -14,50 +14,55 @@ Explore the palettes, compare tonal variants and preview their appearance in an 
 
 Each variant defines twelve interface color roles and a six-step grayscale.
 
-| Color | Cold | Neutral | Warm |
-|---|:---:|:---:|:---:|
-| Accent | ![](assets/grayscale/cold/01-accent.svg) | ![](assets/grayscale/neutral/01-accent.svg) | ![](assets/grayscale/warm/01-accent.svg) |
-| Text | ![](assets/grayscale/cold/02-text.svg) | ![](assets/grayscale/neutral/02-text.svg) | ![](assets/grayscale/warm/02-text.svg) |
-| Subtext | ![](assets/grayscale/cold/03-subtext.svg) | ![](assets/grayscale/neutral/03-subtext.svg) | ![](assets/grayscale/warm/03-subtext.svg) |
-| Overlay 2 | ![](assets/grayscale/cold/04-overlay-2.svg) | ![](assets/grayscale/neutral/04-overlay-2.svg) | ![](assets/grayscale/warm/04-overlay-2.svg) |
-| Overlay 1 | ![](assets/grayscale/cold/05-overlay-1.svg) | ![](assets/grayscale/neutral/05-overlay-1.svg) | ![](assets/grayscale/warm/05-overlay-1.svg) |
-| Overlay 0 | ![](assets/grayscale/cold/06-overlay-0.svg) | ![](assets/grayscale/neutral/06-overlay-0.svg) | ![](assets/grayscale/warm/06-overlay-0.svg) |
-| Surface 2 | ![](assets/grayscale/cold/07-surface-2.svg) | ![](assets/grayscale/neutral/07-surface-2.svg) | ![](assets/grayscale/warm/07-surface-2.svg) |
-| Surface 1 | ![](assets/grayscale/cold/08-surface-1.svg) | ![](assets/grayscale/neutral/08-surface-1.svg) | ![](assets/grayscale/warm/08-surface-1.svg) |
-| Surface 0 | ![](assets/grayscale/cold/09-surface-0.svg) | ![](assets/grayscale/neutral/09-surface-0.svg) | ![](assets/grayscale/warm/09-surface-0.svg) |
-| Base | ![](assets/grayscale/cold/10-base.svg) | ![](assets/grayscale/neutral/10-base.svg) | ![](assets/grayscale/warm/10-base.svg) |
-| Island 1 | ![](assets/grayscale/cold/11-island-1.svg) | ![](assets/grayscale/neutral/11-island-1.svg) | ![](assets/grayscale/warm/11-island-1.svg) |
-| Island 2 | ![](assets/grayscale/cold/12-island-2.svg) | ![](assets/grayscale/neutral/12-island-2.svg) | ![](assets/grayscale/warm/12-island-2.svg) |
+### Cold
+
+| Accent | Text | Subtext | Overlay 2 | Overlay 1 | Overlay 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ![](assets/grayscale/cold/01-accent.svg) | ![](assets/grayscale/cold/02-text.svg) | ![](assets/grayscale/cold/03-subtext.svg) | ![](assets/grayscale/cold/04-overlay-2.svg) | ![](assets/grayscale/cold/05-overlay-1.svg) | ![](assets/grayscale/cold/06-overlay-0.svg) |
+| **Surface 2** | **Surface 1** | **Surface 0** | **Base** | **Island 1** | **Island 2** |
+| ![](assets/grayscale/cold/07-surface-2.svg) | ![](assets/grayscale/cold/08-surface-1.svg) | ![](assets/grayscale/cold/09-surface-0.svg) | ![](assets/grayscale/cold/10-base.svg) | ![](assets/grayscale/cold/11-island-1.svg) | ![](assets/grayscale/cold/12-island-2.svg) |
+
+[Cold YAML](palettes/grayscale/cold/palette.yaml)
+
+### Neutral
+
+| Accent | Text | Subtext | Overlay 2 | Overlay 1 | Overlay 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ![](assets/grayscale/neutral/01-accent.svg) | ![](assets/grayscale/neutral/02-text.svg) | ![](assets/grayscale/neutral/03-subtext.svg) | ![](assets/grayscale/neutral/04-overlay-2.svg) | ![](assets/grayscale/neutral/05-overlay-1.svg) | ![](assets/grayscale/neutral/06-overlay-0.svg) |
+| **Surface 2** | **Surface 1** | **Surface 0** | **Base** | **Island 1** | **Island 2** |
+| ![](assets/grayscale/neutral/07-surface-2.svg) | ![](assets/grayscale/neutral/08-surface-1.svg) | ![](assets/grayscale/neutral/09-surface-0.svg) | ![](assets/grayscale/neutral/10-base.svg) | ![](assets/grayscale/neutral/11-island-1.svg) | ![](assets/grayscale/neutral/12-island-2.svg) |
+
+[Neutral YAML](palettes/grayscale/neutral/palette.yaml)
+
+### Warm
+
+| Accent | Text | Subtext | Overlay 2 | Overlay 1 | Overlay 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ![](assets/grayscale/warm/01-accent.svg) | ![](assets/grayscale/warm/02-text.svg) | ![](assets/grayscale/warm/03-subtext.svg) | ![](assets/grayscale/warm/04-overlay-2.svg) | ![](assets/grayscale/warm/05-overlay-1.svg) | ![](assets/grayscale/warm/06-overlay-0.svg) |
+| **Surface 2** | **Surface 1** | **Surface 0** | **Base** | **Island 1** | **Island 2** |
+| ![](assets/grayscale/warm/07-surface-2.svg) | ![](assets/grayscale/warm/08-surface-1.svg) | ![](assets/grayscale/warm/09-surface-0.svg) | ![](assets/grayscale/warm/10-base.svg) | ![](assets/grayscale/warm/11-island-1.svg) | ![](assets/grayscale/warm/12-island-2.svg) |
+
+[Warm YAML](palettes/grayscale/warm/palette.yaml)
 
 ### Grayscale Steps
 
-| Step | Cold | Neutral | Warm |
-|---|:---:|:---:|:---:|
-| Step 1 | ![](assets/grayscale/cold/13-grayscale-step1.svg) | ![](assets/grayscale/neutral/13-grayscale-step1.svg) | ![](assets/grayscale/warm/13-grayscale-step1.svg) |
-| Step 2 | ![](assets/grayscale/cold/14-grayscale-step2.svg) | ![](assets/grayscale/neutral/14-grayscale-step2.svg) | ![](assets/grayscale/warm/14-grayscale-step2.svg) |
-| Step 3 | ![](assets/grayscale/cold/15-grayscale-step3.svg) | ![](assets/grayscale/neutral/15-grayscale-step3.svg) | ![](assets/grayscale/warm/15-grayscale-step3.svg) |
-| Step 4 | ![](assets/grayscale/cold/16-grayscale-step4.svg) | ![](assets/grayscale/neutral/16-grayscale-step4.svg) | ![](assets/grayscale/warm/16-grayscale-step4.svg) |
-| Step 5 | ![](assets/grayscale/cold/17-grayscale-step5.svg) | ![](assets/grayscale/neutral/17-grayscale-step5.svg) | ![](assets/grayscale/warm/17-grayscale-step5.svg) |
-| Step 6 | ![](assets/grayscale/cold/18-grayscale-step6.svg) | ![](assets/grayscale/neutral/18-grayscale-step6.svg) | ![](assets/grayscale/warm/18-grayscale-step6.svg) |
+Six progressive grayscale tones for each variant.
 
-### Palette Files
-
-- [Cold YAML](palettes/grayscale/cold/palette.yaml)
-- [Neutral YAML](palettes/grayscale/neutral/palette.yaml)
-- [Warm YAML](palettes/grayscale/warm/palette.yaml)
+| Variant | Step 1 | Step 2 | Step 3 | Step 4 | Step 5 | Step 6 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Cold | ![](assets/grayscale/cold/13-grayscale-step1.svg) | ![](assets/grayscale/cold/14-grayscale-step2.svg) | ![](assets/grayscale/cold/15-grayscale-step3.svg) | ![](assets/grayscale/cold/16-grayscale-step4.svg) | ![](assets/grayscale/cold/17-grayscale-step5.svg) | ![](assets/grayscale/cold/18-grayscale-step6.svg) |
+| Neutral | ![](assets/grayscale/neutral/13-grayscale-step1.svg) | ![](assets/grayscale/neutral/14-grayscale-step2.svg) | ![](assets/grayscale/neutral/15-grayscale-step3.svg) | ![](assets/grayscale/neutral/16-grayscale-step4.svg) | ![](assets/grayscale/neutral/17-grayscale-step5.svg) | ![](assets/grayscale/neutral/18-grayscale-step6.svg) |
+| Warm | ![](assets/grayscale/warm/13-grayscale-step1.svg) | ![](assets/grayscale/warm/14-grayscale-step2.svg) | ![](assets/grayscale/warm/15-grayscale-step3.svg) | ![](assets/grayscale/warm/16-grayscale-step4.svg) | ![](assets/grayscale/warm/17-grayscale-step5.svg) | ![](assets/grayscale/warm/18-grayscale-step6.svg) |
 
 ## Semantic
 
 A shared color palette designed to complement all three tonal variants, providing six hues with three tonal levels.
 
-| Color | Light | Base | Deep |
-|---|:---:|:---:|:---:|
-| Red | ![](assets/semantic/01-red-light.svg) | ![](assets/semantic/02-red-base.svg) | ![](assets/semantic/03-red-deep.svg) |
-| Green | ![](assets/semantic/04-green-light.svg) | ![](assets/semantic/05-green-base.svg) | ![](assets/semantic/06-green-deep.svg) |
-| Yellow | ![](assets/semantic/07-yellow-light.svg) | ![](assets/semantic/08-yellow-base.svg) | ![](assets/semantic/09-yellow-deep.svg) |
-| Blue | ![](assets/semantic/10-blue-light.svg) | ![](assets/semantic/11-blue-base.svg) | ![](assets/semantic/12-blue-deep.svg) |
-| Purple | ![](assets/semantic/13-purple-light.svg) | ![](assets/semantic/14-purple-base.svg) | ![](assets/semantic/15-purple-deep.svg) |
-| Cyan | ![](assets/semantic/16-cyan-light.svg) | ![](assets/semantic/17-cyan-base.svg) | ![](assets/semantic/18-cyan-deep.svg) |
+| Tone | Red | Green | Yellow | Blue | Purple | Cyan |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Light | ![](assets/semantic/01-red-light.svg) | ![](assets/semantic/04-green-light.svg) | ![](assets/semantic/07-yellow-light.svg) | ![](assets/semantic/10-blue-light.svg) | ![](assets/semantic/13-purple-light.svg) | ![](assets/semantic/16-cyan-light.svg) |
+| Base | ![](assets/semantic/02-red-base.svg) | ![](assets/semantic/05-green-base.svg) | ![](assets/semantic/08-yellow-base.svg) | ![](assets/semantic/11-blue-base.svg) | ![](assets/semantic/14-purple-base.svg) | ![](assets/semantic/17-cyan-base.svg) |
+| Deep | ![](assets/semantic/03-red-deep.svg) | ![](assets/semantic/06-green-deep.svg) | ![](assets/semantic/09-yellow-deep.svg) | ![](assets/semantic/12-blue-deep.svg) | ![](assets/semantic/15-purple-deep.svg) | ![](assets/semantic/18-cyan-deep.svg) |
 
 [Semantic YAML](palettes/semantic/palette.yaml)
 
@@ -80,6 +85,9 @@ A shared color palette designed to complement all three tonal variants, providin
 monoyou-colors/
 ├── assets/
 │   ├── grayscale/
+│   │   ├── cold/
+│   │   ├── neutral/
+│   │   └── warm/
 │   └── semantic/
 ├── palettes/
 │   ├── grayscale/
@@ -93,6 +101,8 @@ monoyou-colors/
 ├── LICENSE
 └── README.md
 ```
+
+Palettes are provided in YAML format, with individual SVG swatches available in the assets directory.
 
 ## Related Projects
 
