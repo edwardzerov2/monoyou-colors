@@ -1,0 +1,29 @@
+name: MonoYou
+variant: cold
+version: 1.0.0
+
+colors:
+  accent: "#454A53"
+  text: "#C0C4CC"
+  subtext: "#9298A3"
+
+  overlay2: "#292C32"
+  overlay1: "#202226"
+  overlay0: "#191B1F"
+
+  surface2: "#202226"
+  surface1: "#191B1F"
+  surface0: "#151619"
+
+  base: "#111214"
+
+  island1: "#0F1012"
+  island2: "#0D0E10"
+
+grayscale:
+  step1: "#535964"
+  step2: "#656B77"
+  step3: "#7A808C"
+  step4: "#9298A3"
+  step5: "#A9AFB9"
+  step6: "#C0C4CC"

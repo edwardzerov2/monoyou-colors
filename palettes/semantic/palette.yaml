@@ -1,0 +1,34 @@
+name: MonoYou
+variant: semantic
+version: 1.0.0
+
+colors:
+  red:
+    light: "#D9BFBC"
+    base: "#A48C89"
+    deep: "#594442"
+
+  green:
+    light: "#B9CCBC"
+    base: "#869889"
+    deep: "#3F4F42"
+
+  yellow:
+    light: "#CCC6B1"
+    base: "#98927E"
+    deep: "#4F4A38"
+
+  blue:
+    light: "#BAC8DA"
+    base: "#8693A5"
+    deep: "#3F4B5A"
+
+  purple:
+    light: "#CBC2D6"
+    base: "#968EA1"
+    deep: "#4E4657"
+
+  cyan:
+    light: "#B1CCD1"
+    base: "#7E989C"
+    deep: "#374F53"

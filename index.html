@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MonoYou Colors</title>
-<meta name="description" content="MonoYou Colors: a restrained monochromatic palette system in Neutral, Cold and Warm variants.">
-<link rel="icon" href="assets/palettes/neutral/02-text.svg">
+<meta name="description" content="MonoYou Colors: Neutral, Cold and Warm grayscale palettes with a shared Semantic palette.">
+<link rel="icon" href="assets/grayscale/neutral/02-text.svg">
 <link rel="stylesheet" href="site/style.css">
 </head>
 <body>
 <header class="panel">
-  <nav id="tabs" role="tablist" aria-label="Variants"></nav>
+  <nav id="tabs" aria-label="Palettes"></nav>
   <div class="tray">
     <strong>MonoYou Colors</strong>
     <a href="https://github.com/edwardzerov2/monoyou-colors">GitHub</a>
@@ -18,35 +18,67 @@
 </header>
 <main>
   <section class="win" id="w-palette">
-    <div class="bar"><span>Dolphin — MonoYou <span id="vname"></span></span><span class="btns" aria-hidden="true"><span class="wc wc-min"></span><span class="wc wc-max"></span><span class="wc wc-close"></span></span></div>
-    <div class="body">
-      <a id="overview" class="overview" href="#" download>Download palette overview</a>
-      <div id="grid" class="grid"></div>
+    <div class="bar"><span>Dolphin — MonoYou <span id="vname"></span></span><span class="btns" aria-hidden="true"><span class="wc wc-close"></span></span></div>
+    <div class="body" role="region" aria-label="Palette colors" tabindex="0">
+      <section class="palette-group" aria-labelledby="colors-heading">
+        <h2 id="colors-heading">Colors</h2>
+        <div class="palette-box">
+          <p id="palette-status" role="status"></p>
+          <div id="grid" class="grid"></div>
+        </div>
+      </section>
+      <section id="grayscale-group" class="palette-group" aria-labelledby="grayscale-heading" hidden>
+        <h2 id="grayscale-heading">Grayscale</h2>
+        <div class="palette-box">
+          <div id="grayscale-grid" class="grid"></div>
+        </div>
+      </section>
+      <section class="palette-group" aria-labelledby="semantic-heading">
+        <h2 id="semantic-heading">Semantic</h2>
+        <div class="palette-box">
+          <p id="semantic-status" role="status">Loading Semantic colors…</p>
+          <div class="semantic-table-scroll" role="region" aria-labelledby="semantic-heading" tabindex="0">
+            <table id="semantic-table" class="semantic-table" aria-labelledby="semantic-heading" hidden></table>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
   <section class="win" id="w-yaml">
-    <div class="bar"><span>Konsole — palette.yaml</span><span class="btns" aria-hidden="true"><span class="wc wc-min"></span><span class="wc wc-max"></span><span class="wc wc-close"></span></span></div>
-    <div class="body console-body">
+    <div class="bar"><span>Konsole — palette.yaml</span><span class="btns" aria-hidden="true"><span class="wc wc-close"></span></span></div>
+    <div class="body console-body" role="region" aria-label="Palette YAML" tabindex="0">
       <p class="cmd">$ <b>cat <span id="cmd"></span></b></p>
       <pre id="yaml"></pre>
     </div>
   </section>
   <section class="win" id="w-preview">
-    <div class="bar"><span>Preview</span><span class="btns" aria-hidden="true"><span class="wc wc-min"></span><span class="wc wc-max"></span><span class="wc wc-close"></span></span></div>
-    <div class="body">
-      <div class="mock">
-        <aside><span class="on">Home</span><span>Docs</span><span>Music</span></aside>
-        <div><h3>Aa — Heading</h3><p>Primary text with <small>secondary subtext</small></p><div class="card">Surface card</div><button type="button">Accent</button></div>
+    <div class="bar"><span>Preview</span><span class="btns" aria-hidden="true"><span class="wc wc-close"></span></span></div>
+    <div class="body" role="region" aria-label="Theme preview" tabindex="0">
+      <div class="preview-explorer">
+        <div class="preview-toolbar">
+          <h2>Home</h2>
+          <fieldset class="preview-views">
+            <legend class="visually-hidden">Folder layout</legend>
+            <label><input class="visually-hidden" type="radio" name="preview-view" value="list" checked><span>List</span></label>
+            <label><input class="visually-hidden" type="radio" name="preview-view" value="grid"><span>Grid</span></label>
+          </fieldset>
+        </div>
+        <fieldset class="preview-folders">
+          <legend class="visually-hidden">Select a folder</legend>
+          <label>
+            <input class="visually-hidden" type="radio" name="preview-folder" checked>
+            <span class="preview-folder"><span class="folder-icon" aria-hidden="true"></span><span>Documents</span></span>
+          </label>
+          <label>
+            <input class="visually-hidden" type="radio" name="preview-folder">
+            <span class="preview-folder"><span class="folder-icon" aria-hidden="true"></span><span>Pictures</span></span>
+          </label>
+          <label>
+            <input class="visually-hidden" type="radio" name="preview-folder">
+            <span class="preview-folder"><span class="folder-icon" aria-hidden="true"></span><span>Music</span></span>
+          </label>
+        </fieldset>
       </div>
-    </div>
-  </section>
-  <section class="win" id="w-rel">
-    <div class="bar"><span>Related projects</span><span class="btns" aria-hidden="true"><span class="wc wc-min"></span><span class="wc wc-max"></span><span class="wc wc-close"></span></span></div>
-    <div class="body">
-      <ul class="links">
-        <li><a class="related-item" href="https://github.com/edwardzerov2/monoyou-plasma"><strong>MonoYou Plasma</strong><small>KDE Plasma and Qt integration</small></a></li>
-        <li><a class="related-item" href="https://github.com/edwardzerov2/monoyou-gtk"><strong>MonoYou GTK</strong><small>GTK 3 and GTK 4 integration</small></a></li>
-      </ul>
     </div>
   </section>
 </main>
