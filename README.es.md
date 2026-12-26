@@ -342,15 +342,40 @@ Nueve familias de colores, cada una disponible en Helius y Luna. La vista genera
 
 MonoYou usa los mismos roles en todas las paletas. Una vez que un tema se asigna a esos roles, cambiar de paleta o alternar entre Helius y Luna no requiere redefinir la interfaz.
 
-| Grupo | Tokens | Uso |
-| :--- | :--- | :--- |
-| Interfaz | `accent`, `text`, `subtext` | Destacados, contenido principal y texto de apoyo. |
-| Interfaz | `overlay2`, `overlay1`, `overlay0` | Superposiciones y jerarquía visual. |
-| Superficies | `surface2`, `surface1`, `surface0` | Superficies en capas. |
-| Superficies | `base` | Fondo principal de la ventana. |
-| Islas | `island1` | Botones y secciones en recuadros. |
-| Islas | `island2` | Distingue visualmente los elementos deshabilitados o no disponibles. |
-| Escala de grises | `step1` a `step6` | Una escala tonal de seis pasos. |
+### Textos y destacados
+
+- `accent`: destacados visuales.
+- `text`: texto principal.
+- `subtext`: textos secundarios y de apoyo.
+
+### Superposiciones
+
+- `overlay2`: superposición de mayor contraste.
+- `overlay1`: superposición intermedia.
+- `overlay0`: superposición más sutil.
+
+### Superficies
+
+- `surface2`: superficie de mayor contraste.
+- `surface1`: superficie intermedia.
+- `surface0`: superficie más sutil.
+
+### Base e islas
+
+- `base`: fondo principal de la ventana.
+- `island1`: botones y secciones en recuadros.
+- `island2`: distingue visualmente los elementos deshabilitados o no disponibles.
+
+### Escala de grises
+
+Los seis pasos forman una escala tonal de contraste creciente respecto a `base`.
+
+- `step1`: menor contraste.
+- `step2`: contraste bajo.
+- `step3`: contraste medio-bajo.
+- `step4`: contraste medio-alto.
+- `step5`: contraste alto.
+- `step6`: mayor contraste.
 
 ## Cómo usar los colores
 
