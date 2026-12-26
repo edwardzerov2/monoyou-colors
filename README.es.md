@@ -346,8 +346,10 @@ MonoYou usa los mismos roles en todas las paletas. Una vez que un tema se asigna
 | :--- | :--- | :--- |
 | Interfaz | `accent`, `text`, `subtext` | Destacados, contenido principal y texto de apoyo. |
 | Interfaz | `overlay2`, `overlay1`, `overlay0` | Superposiciones y jerarquía visual. |
-| Superficies | `surface2`, `surface1`, `surface0` | Fondos de ventanas y superficies en capas. |
-| Superficies | `base`, `island1`, `island2` | Contenido hundido y áreas independientes. |
+| Superficies | `surface2`, `surface1`, `surface0` | Superficies en capas. |
+| Superficies | `base` | Fondo principal de la ventana. |
+| Islas | `island1` | Botones y secciones en recuadros, como los contenedores de GTK. |
+| Islas | `island2` | Distingue visualmente los elementos deshabilitados o no disponibles. |
 | Escala de grises | `step1` a `step6` | Una escala tonal de seis pasos. |
 
 ## Cómo usar los colores
