@@ -1,0 +1,29 @@
+name: MonoYou
+variant: amethyst
+version: 2.0.0
+
+colors:
+  accent: "#696075"
+  text: "#38333F"
+  subtext: "#645D6D"
+
+  overlay2: "#C1BCC8"
+  overlay1: "#CCC8D2"
+  overlay0: "#D5D1DA"
+
+  surface2: "#D0CCD6"
+  surface1: "#D9D5DD"
+  surface0: "#E1DEE6"
+
+  base: "#E8E6EC"
+
+  island1: "#EEECF1"
+  island2: "#F3F1F5"
+
+grayscale:
+  step1: "#AFAAB7"
+  step2: "#9D96A6"
+  step3: "#898293"
+  step4: "#766E81"
+  step5: "#625A6D"
+  step6: "#4E4659"

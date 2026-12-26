@@ -1,0 +1,29 @@
+name: MonoYou
+variant: cobalt
+version: 2.0.0
+
+colors:
+  accent: "#454A53"
+  text: "#C8CCD4"
+  subtext: "#959BA7"
+
+  overlay2: "#31353D"
+  overlay1: "#2A2D33"
+  overlay0: "#24262B"
+
+  surface2: "#272A30"
+  surface1: "#202329"
+  surface0: "#1C1E23"
+
+  base: "#16181C"
+
+  island1: "#121418"
+  island2: "#0E1014"
+
+grayscale:
+  step1: "#535964"
+  step2: "#656B77"
+  step3: "#7A808C"
+  step4: "#9298A3"
+  step5: "#AAAFB9"
+  step6: "#C0C4CC"

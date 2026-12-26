@@ -1,0 +1,29 @@
+name: MonoYou
+variant: crimson
+version: 2.0.0
+
+colors:
+  accent: "#524745"
+  text: "#D4C9C8"
+  subtext: "#A69795"
+
+  overlay2: "#3C3231"
+  overlay1: "#332B2A"
+  overlay0: "#2B2424"
+
+  surface2: "#302827"
+  surface1: "#292120"
+  surface0: "#231C1C"
+
+  base: "#1C1716"
+
+  island1: "#181312"
+  island2: "#140F0E"
+
+grayscale:
+  step1: "#635553"
+  step2: "#766765"
+  step3: "#8B7C7A"
+  step4: "#A29492"
+  step5: "#B9ABAA"
+  step6: "#CCC1C0"

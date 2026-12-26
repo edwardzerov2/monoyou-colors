@@ -1,0 +1,29 @@
+name: MonoYou
+variant: amber
+version: 2.0.0
+
+colors:
+  accent: "#4B4A40"
+  text: "#CDCCC4"
+  subtext: "#9C9C8F"
+
+  overlay2: "#36362D"
+  overlay1: "#2E2D27"
+  overlay0: "#272621"
+
+  surface2: "#2B2A24"
+  surface1: "#24241D"
+  surface0: "#1F1E19"
+
+  base: "#191814"
+
+  island1: "#151410"
+  island2: "#11100C"
+
+grayscale:
+  step1: "#5A5A4D"
+  step2: "#6C6C5E"
+  step3: "#818173"
+  step4: "#99998C"
+  step5: "#B0AFA4"
+  step6: "#C5C4BC"

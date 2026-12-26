@@ -1,0 +1,29 @@
+name: MonoYou
+variant: lagoon
+version: 2.0.0
+
+colors:
+  accent: "#4E6B67"
+  text: "#2A3A37"
+  subtext: "#516663"
+
+  overlay2: "#B3C2C0"
+  overlay1: "#C0CDCB"
+  overlay0: "#CAD6D4"
+
+  surface2: "#C4D1CF"
+  surface1: "#CFDAD8"
+  surface0: "#D9E2E1"
+
+  base: "#E1E9E8"
+
+  island1: "#E8EFED"
+  island2: "#EEF3F2"
+
+grayscale:
+  step1: "#9FB1AE"
+  step2: "#8A9F9B"
+  step3: "#758B88"
+  step4: "#607875"
+  step5: "#4C6461"
+  step6: "#37504D"

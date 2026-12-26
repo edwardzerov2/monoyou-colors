@@ -1,0 +1,29 @@
+name: MonoYou
+variant: pine
+version: 2.0.0
+
+colors:
+  accent: "#444C44"
+  text: "#C7CEC7"
+  subtext: "#949E94"
+
+  overlay2: "#313731"
+  overlay1: "#292F29"
+  overlay0: "#232723"
+
+  surface2: "#262C26"
+  surface1: "#202520"
+  surface0: "#1B1F1B"
+
+  base: "#161916"
+
+  island1: "#121512"
+  island2: "#0E110E"
+
+grayscale:
+  step1: "#525C52"
+  step2: "#646E64"
+  step3: "#798379"
+  step4: "#919B91"
+  step5: "#A9B1A9"
+  step6: "#BFC6BF"

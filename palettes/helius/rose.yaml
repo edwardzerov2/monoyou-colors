@@ -1,0 +1,29 @@
+name: MonoYou
+variant: rose
+version: 2.0.0
+
+colors:
+  accent: "#745D69"
+  text: "#3E3238"
+  subtext: "#6C5B64"
+
+  overlay2: "#C7BBC1"
+  overlay1: "#D2C6CC"
+  overlay0: "#DACFD5"
+
+  surface2: "#D6CAD0"
+  surface1: "#DDD4D9"
+  surface0: "#E5DDE1"
+
+  base: "#ECE5E8"
+
+  island1: "#F1EBEE"
+  island2: "#F5F0F3"
+
+grayscale:
+  step1: "#B7A8B0"
+  step2: "#A5949D"
+  step3: "#928089"
+  step4: "#806C76"
+  step5: "#6C5862"
+  step6: "#57444E"

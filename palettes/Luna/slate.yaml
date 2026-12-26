@@ -1,0 +1,29 @@
+name: MonoYou
+variant: slate
+version: 2.0.0
+
+colors:
+  accent: "#414C51"
+  text: "#C4CED2"
+  subtext: "#8F9EA4"
+
+  overlay2: "#2D373B"
+  overlay1: "#272E31"
+  overlay0: "#21272A"
+
+  surface2: "#242B2E"
+  surface1: "#1D2427"
+  surface0: "#191F22"
+
+  base: "#14191B"
+
+  island1: "#101517"
+  island2: "#0C1113"
+
+grayscale:
+  step1: "#4E5B61"
+  step2: "#5F6E74"
+  step3: "#748389"
+  step4: "#8D9AA0"
+  step5: "#A5B1B6"
+  step6: "#BCC6CA"

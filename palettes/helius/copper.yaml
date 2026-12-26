@@ -1,0 +1,29 @@
+name: MonoYou
+variant: copper
+version: 2.0.0
+
+colors:
+  accent: "#73614F"
+  text: "#3E342B"
+  subtext: "#6B5E52"
+
+  overlay2: "#C7BDB4"
+  overlay1: "#D1C8C0"
+  overlay0: "#D9D1CA"
+
+  surface2: "#D5CCC4"
+  surface1: "#DDD6CF"
+  surface0: "#E5DFD9"
+
+  base: "#EBE6E1"
+
+  island1: "#F1ECE8"
+  island2: "#F5F1EE"
+
+grayscale:
+  step1: "#B6AAA0"
+  step2: "#A4978B"
+  step3: "#918375"
+  step4: "#7F6F61"
+  step5: "#6B5B4D"
+  step6: "#574739"

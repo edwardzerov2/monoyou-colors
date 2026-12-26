@@ -1,0 +1,196 @@
+/* The website itself is a live application of the selected YAML palette. */
+:root,:root[data-mode=helius]{
+  --page:var(--surface0,#19201f);
+  --ink:var(--text,#c4cfcd);
+  --muted:var(--subtext,#8f9f9c);
+  --line:color-mix(in srgb,var(--subtext) 22%,transparent);
+  --panel:var(--base);
+  --soft:var(--surface2);
+  --metal:var(--subtext);
+  background:var(--page);
+  color:var(--ink);
+  transition:background-color 850ms ease,color 500ms ease;
+}
+body{isolation:isolate;min-height:100vh}
+#root{isolation:isolate}
+.site-shell{position:relative;isolation:isolate;min-height:100vh}
+header,main,footer{position:relative;z-index:1}
+.world-sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky-atmosphere,.night-atmosphere{position:absolute;inset:0;transition:opacity 1100ms ease}
+.sky-atmosphere::after,.night-atmosphere::after{content:'';position:absolute;top:78px;right:max(0px,calc((100vw - 1240px)/2));width:min(44vw,520px);height:min(44vw,520px);border-radius:50%;pointer-events:none;filter:blur(34px);opacity:0;transition:opacity 1200ms ease;animation:sky-glow-pulse 8s ease-in-out infinite}
+.sky-atmosphere::after{background:radial-gradient(ellipse,color-mix(in srgb,var(--grayscale-step1) 48%,transparent),transparent 70%)}
+.night-atmosphere::after{background:radial-gradient(ellipse,color-mix(in srgb,var(--text) 34%,transparent),transparent 70%)}
+.helius .sky-atmosphere::after,.luna .night-atmosphere::after{opacity:.62}
+.sky-atmosphere{background:radial-gradient(ellipse at 87% 18%,color-mix(in srgb,var(--island2) 75%,transparent),transparent 56%),linear-gradient(180deg,var(--base),transparent 85%);opacity:0}
+.helius .sky-atmosphere{opacity:1}
+.night-atmosphere{background:linear-gradient(180deg,var(--island2),transparent 87%);opacity:1}
+.helius .night-atmosphere{opacity:0}
+.star-field,.cloud-field{position:absolute;inset:0;width:100%;height:100%;transition:opacity 900ms ease,transform 1100ms cubic-bezier(.23,1,.32,1)}
+.star-field{fill:var(--text);opacity:.65;transform:translateY(0)}
+.helius .star-field{opacity:0;transform:translateY(-24px)}
+.sky-constellation{stroke:var(--subtext);stroke-width:.6;opacity:.25}
+.sky-crosses{stroke:var(--text);stroke-width:.8;opacity:.5}
+.cloud-field{opacity:0;transform:translate(40px,18px);fill:var(--island2)}
+.helius .cloud-field{opacity:.7;transform:translate(0,0)}
+.cloud-bank-lower{opacity:.45}
+.cloud-contour{fill:none;stroke:var(--subtext);stroke-width:.65;opacity:.23}
+.cloud-two{opacity:.7}
+.celestial-corner{position:absolute;right:max(35px,calc((100vw - 1240px)/2 + 42px));top:122px;width:128px;height:128px;color:var(--text)}
+.world-sun,.world-moon{position:absolute;inset:0;transition:transform 1100ms cubic-bezier(.77,0,.175,1),opacity 700ms ease;will-change:transform;}
+.world-sun{opacity:0;transform:translate(-160px,200px) rotate(-65deg)}
+.helius .world-sun{opacity:.85;transform:translate(0,0) rotate(0)}
+.world-moon{opacity:.8;transform:translate(0,0) rotate(0)}
+.helius .world-moon{opacity:0;transform:translate(160px,200px) rotate(65deg)}
+.sun-halo{position:absolute;inset:-75px;background:radial-gradient(circle,color-mix(in srgb,var(--grayscale-step1) 18%,transparent),transparent 65%);opacity:0;transition:opacity 1100ms}
+.helius .sun-halo{opacity:1}
+.world-sun svg>circle:first-child{fill:var(--grayscale-step1);fill-opacity:.18}
+.world-moon svg>path:first-child{fill:var(--text);fill-opacity:.1}
+.brand .logo{color:var(--base);background:var(--text)}
+.eyebrow>span{background:var(--subtext)}
+.intro{padding-top:52px;padding-bottom:25px;align-items:end}
+.intro-aside{padding-top:122px;max-width:305px}
+.intro-copy{color:var(--subtext)}
+.laboratory{width:100%;aspect-ratio:640/510;position:relative;isolation:isolate}
+.laboratory>svg{display:block;width:100%;height:100%;overflow:visible}
+.lab-orbit{transition:transform 900ms var(--ease-transmute)}
+.context-head{margin-bottom:12px;color:var(--subtext);font-size:12px}
+.preview-caption{margin:5px 0 0;padding-inline:10px}
+.swatch>span{outline:1px solid color-mix(in srgb,var(--subtext) 12%,transparent);outline-offset:-1px}
+.toast{background:var(--text);color:var(--base)}
+.app-art{color:var(--subtext)}
+.application-grid>a{background:color-mix(in srgb,var(--base) 80%,transparent)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline-color:var(--text)}
+header,footer,.roles{border-color:var(--line)}
+header{background:none}
+nav a{color:var(--subtext)}
+header,footer{transition:background-color 500ms ease,color 500ms ease,border-color 500ms ease}
+.swatch>span{transition:transform .2s ease}
+@media(min-width:1500px){.intro{padding-top:62px}.explorer{padding-top:12px}}
+@media(max-width:1100px){.celestial-corner{right:50px;top:120px;width:104px;height:104px}.intro-aside{max-width:250px;padding-top:105px}}
+@media(max-width:760px){
+  .intro{padding-top:65px}
+  .intro-aside{padding:0;display:block;max-width:480px;margin-top:22px}
+  .intro-copy{font-size:14px}
+  .celestial-corner{right:18px;top:140px;width:80px;height:80px}
+  .explorer{gap:35px}
+}
+@media(max-width:420px){
+  .intro{padding-top:80px}
+  .intro h1{font-size:35px}
+  .celestial-corner{right:15px;top:137px;width:76px;height:76px}
+  .preview-caption{font-size:10px;padding-inline:0}
+  .laboratory{width:calc(100% + 16px);margin-left:-8px}
+}
+@media(prefers-reduced-motion:reduce){
+  :root,.world-sky *,.page-layer,.page-layer *{transition:none!important;animation:none!important}
+  .world-sun,.world-moon{will-change:auto}
+}
+.wheel{overflow:clip}
+/* One studio remains as the site's palette demonstration. */
+.celestial-corner{transition:opacity 180ms ease}
+.celestial-corner.in-transit{opacity:0}
+:root,:root[data-mode=helius]{transition:background-color 2600ms ease,color 1600ms ease}
+.sky-atmosphere,.night-atmosphere,.star-field,.cloud-field,.sun-halo{transition-duration:2600ms}
+.world-sky.journeying .celestial-corner{opacity:0}
+/* Dawn and dusk share one responsive, non-spinning orbital motion. */
+.celestial-corner{transition:opacity 180ms ease}
+.world-sky.journeying .celestial-corner{opacity:0}
+.corner-luminary{position:absolute;inset:0}
+.celestial-journey{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:visible;color:var(--text)}
+.journey-outgoing,.journey-incoming{position:absolute;left:0;top:0;width:var(--journey-size,80px);height:var(--journey-size,80px);display:grid;place-items:center;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--text) 32%,transparent))}
+.journey-outgoing svg,.journey-incoming svg{display:block;width:100%;height:100%}
+.journey-aurora{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.aurora-glow,.aurora-core{fill:none;stroke:url(#journey-aurora-gradient);stroke-linecap:round;stroke-dasharray:1 0;stroke-dashoffset:1;animation:aurora-draw 2600ms cubic-bezier(.2,.7,.18,1) forwards}
+.aurora-glow{stroke-width:24;opacity:.34;filter:blur(11px)}
+.aurora-core{stroke-width:1.6;opacity:.52}
+@keyframes aurora-draw{to{stroke-dashoffset:0}}
+@keyframes sky-glow-pulse{0%,100%{transform:scale(.92);filter:blur(38px)}50%{transform:scale(1.08);filter:blur(24px)}}
+.corner-old,.corner-target{position:absolute;inset:0;transition:opacity 180ms ease}
+.corner-target{opacity:0}
+.celestial-corner.landing .corner-old{opacity:0}
+.celestial-corner.landing .corner-target{opacity:1}
+.world-sky.journeying .celestial-corner.landing{opacity:1}
+.cloud-field{left:0;width:100%;height:100%;max-width:none}
+@media(max-width:760px){.cloud-field{left:0;width:100%;max-width:none}}
+.page-layer{position:relative;transform-origin:center top}
+.page-layer--leaving{position:absolute;inset:0;width:100%;z-index:1;pointer-events:none;will-change:transform,opacity,filter}
+.page-layer--entering{position:relative;z-index:2;will-change:transform,opacity,filter}
+.page-layer--entering[data-direction=forward]{animation:page-enter-forward 680ms cubic-bezier(.18,.72,.2,1) both}
+.page-layer--leaving[data-direction=forward]{animation:page-leave-forward 560ms cubic-bezier(.45,0,.8,.4) both}
+.page-layer--entering[data-direction=backward]{animation:page-enter-backward 680ms cubic-bezier(.18,.72,.2,1) both}
+.page-layer--leaving[data-direction=backward]{animation:page-leave-backward 560ms cubic-bezier(.45,0,.8,.4) both}
+.page-layer--entering[data-direction=forward] .context,.page-layer--entering[data-direction=forward] .doc-sections,.page-layer--entering[data-direction=forward] .application-grid{animation:parallax-in-forward 760ms cubic-bezier(.18,.72,.2,1) both}
+.page-layer--entering[data-direction=backward] .context,.page-layer--entering[data-direction=backward] .doc-sections,.page-layer--entering[data-direction=backward] .application-grid{animation:parallax-in-backward 760ms cubic-bezier(.18,.72,.2,1) both}
+.page-layer--leaving[data-direction=forward] .context,.page-layer--leaving[data-direction=forward] .doc-sections,.page-layer--leaving[data-direction=forward] .application-grid{animation:parallax-out-forward 560ms cubic-bezier(.45,0,.8,.4) both}
+.page-layer--leaving[data-direction=backward] .context,.page-layer--leaving[data-direction=backward] .doc-sections,.page-layer--leaving[data-direction=backward] .application-grid{animation:parallax-out-backward 560ms cubic-bezier(.45,0,.8,.4) both}
+@keyframes page-enter-forward{from{opacity:0;transform:translate3d(6vw,28px,0) scale(.985);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes page-enter-backward{from{opacity:0;transform:translate3d(-6vw,-22px,0) scale(.985);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes page-leave-forward{to{opacity:0;transform:translate3d(-3vw,-14px,0) scale(.99);filter:blur(3px)}}
+@keyframes page-leave-backward{to{opacity:0;transform:translate3d(3vw,18px,0) scale(.99);filter:blur(3px)}}
+@keyframes parallax-in-forward{from{opacity:.35;transform:translate3d(58px,34px,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes parallax-in-backward{from{opacity:.35;transform:translate3d(-58px,-28px,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes parallax-out-forward{to{opacity:0;transform:translate3d(-74px,-20px,0) scale(.96)}}
+@keyframes parallax-out-backward{to{opacity:0;transform:translate3d(74px,28px,0) scale(.96)}}
+/* Depth belongs to the sky; content dissolves into its next form. */
+.sky-atmosphere::after,.night-atmosphere::after{display:none}
+.world-sky{--depth-scroll:0px;--sky-x:0px}
+.star-field{translate:var(--sky-x) 0;transition:opacity 2600ms ease,translate 1000ms cubic-bezier(.2,.7,.2,1)}
+.cloud-field{translate:calc(var(--sky-x) * .55) 0;transition:opacity 2600ms ease,translate 1200ms cubic-bezier(.2,.7,.2,1);transform:none}
+.helius .cloud-field{transform:none}
+.star-depth-0{transform:translateY(calc(var(--depth-scroll) * .65))}
+.star-depth-1{transform:translateY(calc(var(--depth-scroll) * .42))}
+.star-depth-2{transform:translateY(calc(var(--depth-scroll) * .18))}
+.cloud-depth{transform:translateY(calc(var(--depth-scroll) * .24))}
+.twinkle{animation:star-pulse 5s ease-in-out infinite;filter:drop-shadow(0 0 2px currentColor)}
+.twinkle-1{animation-delay:-1.4s;animation-duration:7s}.twinkle-2{animation-delay:-3s;animation-duration:6s}.twinkle-3{animation-delay:-2.2s;animation-duration:8s}.twinkle-4{animation-delay:-4s;animation-duration:9s}
+@keyframes star-pulse{0%,100%{opacity:.25}50%{opacity:.9}}
+.cloud-bank{animation:cloud-wind 19s ease-in-out infinite alternate}
+.cloud-bank-lower{animation-duration:27s;animation-delay:-9s}
+@keyframes cloud-wind{from{translate:0 0}to{translate:38px -6px}}
+.resting-luminary{position:absolute;inset:0;animation:luminary-pulse 6s ease-in-out infinite}
+.resting-luminary svg{display:block;width:100%;height:100%}
+.resting-luna{animation-duration:8s}
+@keyframes luminary-pulse{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--text) 20%,transparent))}50%{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--text) 55%,transparent))}}
+.world-sky.journeying .celestial-corner{visibility:hidden;opacity:0;transition:none}
+.world-sky.journeying .celestial-corner.landing{visibility:visible;opacity:1;transition:opacity 180ms ease}
+.page-layer--entering[data-direction]{animation:transmute-in 760ms ease both}
+.page-layer--leaving[data-direction]{animation:transmute-out 460ms ease both}
+.page-layer--entering[data-direction] .context,.page-layer--entering[data-direction] .doc-sections,.page-layer--entering[data-direction] .application-grid,.page-layer--leaving[data-direction] .context,.page-layer--leaving[data-direction] .doc-sections,.page-layer--leaving[data-direction] .application-grid{animation:none;transform:none}
+@keyframes transmute-in{from{opacity:0;filter:blur(8px);clip-path:inset(0 0 100% 0)}55%{opacity:.7;filter:blur(2px)}to{opacity:1;filter:blur(0);clip-path:inset(0)}}
+@keyframes transmute-out{to{opacity:0;filter:blur(7px)}}
+@media(prefers-reduced-motion:reduce){.world-sky *,.world-sky *::after{animation:none!important;transition:none!important;translate:none!important}.star-depth,.cloud-depth{transform:none!important}.page-layer--leaving{display:none}.page-layer--entering{clip-path:none!important}}
+:root,:root[data-mode=helius]{transition:none}
+.sky-atmosphere,.night-atmosphere{transition:opacity 2400ms cubic-bezier(.45,0,.55,1)}
+.aurora-core{stroke:currentColor;stroke-width:.7;opacity:.36;stroke-dasharray:1 1;animation-duration:3400ms}
+.aurora-glow{stroke-width:10;opacity:.12;animation-duration:3400ms;stroke-dasharray:1 1}
+.orbit-markings{fill:none;stroke:currentColor;stroke-width:.7;opacity:.32;animation:markings-appear 3400ms ease both}
+@keyframes markings-appear{from{opacity:0}60%{opacity:.08}to{opacity:.32}}
+.journey-aurora{opacity:1;transition:opacity 1000ms ease}
+.journey-aurora.trail-fading{opacity:0}
+.celestial-journey{position:absolute;inset:auto;left:0;width:100%;overflow:hidden}
+header{z-index:4}
+.language-picker{position:relative;flex-shrink:0;font-size:12px}
+.language-trigger{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--subtext);cursor:pointer}
+.language-trigger[aria-expanded=true]{background:var(--base);border-radius:8px;color:var(--text)}
+.language-options{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;padding:6px;background:var(--base);border:1px solid var(--line);border-radius:10px;animation:transmute-in 180ms ease both}
+.language-options button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:6px;text-align:left;color:var(--text);background:transparent;cursor:pointer}
+.language-options button:hover,.language-options button:focus-visible,.language-options button[aria-pressed=true]{background:var(--surface1)}
+.about-copy{max-width:680px;margin-top:42px;color:var(--subtext);line-height:1.8}
+.about-page>p{max-width:740px}
+@media(max-width:760px){header nav{gap:16px;flex-wrap:wrap}.language-trigger{padding-inline:6px;font-size:11px}}
+.explorer{align-items:stretch}
+.wheel-panel,.context{display:flex;flex-direction:column;justify-content:flex-end}
+.wheel-panel .wheel{flex-shrink:0;margin-block:auto}
+.context .laboratory{margin-block:auto}
+.wheel-hint,.preview-caption{display:block;text-align:center;font-size:13px;line-height:1.6;margin:18px 0 0;padding:0;min-height:22px}
+.planet-label{font-size:13px}
+.wheel-center>span{font-size:12px}
+.swatch strong,.swatch small{font-size:12px}
+.center-sigil{display:block;pointer-events:auto;border:0;background:transparent;padding:0;min-width:44px;min-height:44px;border-radius:50%;flex-shrink:0}
+.center-sigil-icon{display:block;width:100%;height:100%}
+.center-sigil-icon svg{display:block;width:100%;height:100%}
+@media(max-width:760px){.context{display:flex}.planet-label{font-size:12px}.wheel-center>span{font-size:11px}.wheel-hint,.preview-caption{font-size:13px}.center-sigil{width:44px;height:44px}}
+html.palette-ripple::view-transition-old(root),html.palette-ripple::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.palette-ripple::view-transition-old(root){z-index:1}
+html.palette-ripple::view-transition-new(root){z-index:2}
+html.palette-ripple::view-transition-group(root){animation-duration:1150ms}

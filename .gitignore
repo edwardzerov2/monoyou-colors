@@ -1,0 +1,10 @@
+# Local JavaScript dependencies and Vite caches
+site/node_modules/
+site/.vite/
+site/.playwright-cli/
+site/output/
+site/dist/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
