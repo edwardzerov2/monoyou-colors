@@ -342,15 +342,40 @@ Nine color families, each available in Helius and Luna. The overview shows the a
 
 MonoYou uses the same roles across all palettes. Once a theme is mapped to them, changing the palette or switching between Helius and Luna doesn't require redefining the interface.
 
-| Group | Tokens | Purpose |
-| :--- | :--- | :--- |
-| Interface | `accent`, `text`, `subtext` | Highlights, primary content and supporting text. |
-| Interface | `overlay2`, `overlay1`, `overlay0` | Overlays and visual hierarchy. |
-| Surfaces | `surface2`, `surface1`, `surface0` | Layered surfaces. |
-| Surfaces | `base` | Main window background. |
-| Islands | `island1` | Buttons and boxed sections. |
-| Islands | `island2` | Visually distinguishes disabled or unavailable elements. |
-| Grayscale | `step1` through `step6` | A six-step tonal scale. |
+### Text and accents
+
+- `accent`: visual highlights.
+- `text`: primary text.
+- `subtext`: secondary and supporting text.
+
+### Overlays
+
+- `overlay2`: highest-contrast overlay.
+- `overlay1`: intermediate overlay.
+- `overlay0`: most subtle overlay.
+
+### Surfaces
+
+- `surface2`: highest-contrast layered surface.
+- `surface1`: intermediate layered surface.
+- `surface0`: most subtle layered surface.
+
+### Base and islands
+
+- `base`: main window background.
+- `island1`: buttons and boxed sections.
+- `island2`: visually distinguishes disabled or unavailable elements.
+
+### Grayscale
+
+The six steps form a tonal scale of increasing contrast against `base`.
+
+- `step1`: lowest contrast.
+- `step2`: low contrast.
+- `step3`: medium-low contrast.
+- `step4`: medium-high contrast.
+- `step5`: high contrast.
+- `step6`: highest contrast.
 
 ## Working with the colors
 
