@@ -348,7 +348,7 @@ Todas as paletas do MonoYou seguem a mesma estrutura. Basta associar os tokens a
 | Interface | `overlay2`, `overlay1`, `overlay0` | Sobreposições e hierarquia visual. |
 | Superfícies | `surface2`, `surface1`, `surface0` | Diferentes níveis de superfície. |
 | Superfícies | `base` | Fundo principal da janela. |
-| Ilhas | `island1` | Botões e seções em caixas, como os contêineres do GTK. |
+| Ilhas | `island1` | Botões e seções em caixas. |
 | Ilhas | `island2` | Diferencia visualmente elementos desabilitados ou indisponíveis. |
 | Escala de cinza | `step1` a `step6` | Uma escala de seis tons. |
 
