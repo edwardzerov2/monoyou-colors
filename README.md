@@ -348,7 +348,7 @@ MonoYou uses the same roles across all palettes. Once a theme is mapped to them,
 | Interface | `overlay2`, `overlay1`, `overlay0` | Overlays and visual hierarchy. |
 | Surfaces | `surface2`, `surface1`, `surface0` | Layered surfaces. |
 | Surfaces | `base` | Main window background. |
-| Islands | `island1` | Buttons and boxed sections, such as GTK containers. |
+| Islands | `island1` | Buttons and boxed sections. |
 | Islands | `island2` | Visually distinguishes disabled or unavailable elements. |
 | Grayscale | `step1` through `step6` | A six-step tonal scale. |
 
