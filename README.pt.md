@@ -342,15 +342,40 @@ Nove famílias de cores, cada uma disponível em Helius e Luna. A visão geral m
 
 Todas as paletas do MonoYou seguem a mesma estrutura. Basta associar os tokens aos elementos de um tema uma única vez. Assim, é possível trocar de paleta ou alternar entre Helius e Luna sem precisar redefinir as cores de cada elemento.
 
-| Grupo | Tokens | Finalidade |
-| :--- | :--- | :--- |
-| Interface | `accent`, `text`, `subtext` | Destaques, texto principal e texto de apoio. |
-| Interface | `overlay2`, `overlay1`, `overlay0` | Sobreposições e hierarquia visual. |
-| Superfícies | `surface2`, `surface1`, `surface0` | Diferentes níveis de superfície. |
-| Superfícies | `base` | Fundo principal da janela. |
-| Ilhas | `island1` | Botões e seções em caixas. |
-| Ilhas | `island2` | Diferencia visualmente elementos desabilitados ou indisponíveis. |
-| Escala de cinza | `step1` a `step6` | Uma escala de seis tons. |
+### Textos e destaques
+
+- `accent`: destaques visuais.
+- `text`: texto principal.
+- `subtext`: textos secundários e de apoio.
+
+### Sobreposições
+
+- `overlay2`: sobreposição de maior contraste.
+- `overlay1`: sobreposição intermediária.
+- `overlay0`: sobreposição mais sutil.
+
+### Superfícies
+
+- `surface2`: superfície de maior contraste.
+- `surface1`: superfície intermediária.
+- `surface0`: superfície mais sutil.
+
+### Base e ilhas
+
+- `base`: fundo principal da janela.
+- `island1`: botões e seções em caixas.
+- `island2`: diferencia visualmente elementos desabilitados ou indisponíveis.
+
+### Escala de cinza
+
+Os seis tons formam uma escala de contraste crescente em relação à `base`.
+
+- `step1`: menor contraste.
+- `step2`: contraste baixo.
+- `step3`: contraste médio-baixo.
+- `step4`: contraste médio-alto.
+- `step5`: contraste alto.
+- `step6`: maior contraste.
 
 ## Como usar as cores
 
