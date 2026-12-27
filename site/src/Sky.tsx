@@ -4,6 +4,7 @@ import type {Mode} from './preferences';
 
 export function CelestialJourney({fromMode,mode,onComplete}:{fromMode:Mode;mode:Mode;onComplete:()=>void}) {
  const origin=useRef({top:window.scrollY,height:window.innerHeight});
+ const stage=useRef<HTMLDivElement>(null);
  const outgoing=useRef<HTMLDivElement>(null);
  const incoming=useRef<HTMLDivElement>(null);
  const auroraGlow=useRef<SVGPathElement>(null);
@@ -17,12 +18,17 @@ export function CelestialJourney({fromMode,mode,onComplete}:{fromMode:Mode;mode:
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){onComplete();return}
   const corner=document.querySelector('.celestial-corner');
   const rect=corner?.getBoundingClientRect();
+  const stageRect=stage.current?.getBoundingClientRect();
+  if(!stageRect){onComplete();return}
   const size=rect?.width??80;
-  const rightX=rect?.left??window.innerWidth-size-24;
-  const rightY=rect?.top??96;
-  const headerBottom=document.querySelector('header')?.getBoundingClientRect().bottom??0;
-  const width=window.innerWidth;
-  const height=window.innerHeight;
+  const width=stageRect.width;
+  const height=stageRect.height;
+  // The journey is positioned in the page, while the corner is measured in
+  // viewport coordinates. Use the stage's actual origin for both the orbit
+  // and its trail, without moving the landing point below the mobile header.
+  const finish={x:rect?rect.left-stageRect.left:width-size-24,
+                y:rect?rect.top-stageRect.top:96};
+  trail.current?.setAttribute('viewBox',`0 0 ${width} ${height}`);
   for(const node of [oldLuminary,newLuminary]){node.style.width=`${size}px`;node.style.height=`${size}px`}
   const sample=(a:{x:number;y:number},c:{x:number;y:number},b:{x:number;y:number},opacity:(t:number)=>number)=>
    Array.from({length:41},(_,i)=>{
@@ -32,7 +38,6 @@ export function CelestialJourney({fromMode,mode,onComplete}:{fromMode:Mode;mode:
     return {offset:t,transform:`translate3d(${x}px,${y}px,0)`,opacity:opacity(t)};
    });
   const start={x:-size*.85,y:height-size*.92};
-  const finish={x:rightX,y:Math.max(rightY,headerBottom+18)};
   const control={x:(start.x+finish.x)*.5,y:finish.y};
   const extension=(width+size-finish.x)/Math.max(1,finish.x-start.x);
   const leaveStart=finish;
@@ -55,14 +60,33 @@ export function CelestialJourney({fromMode,mode,onComplete}:{fromMode:Mode;mode:
   const oldAnimation=oldLuminary.animate(sample(leaveStart,leaveControl,leaveEnd,t=>1-t),options);
   const newAnimation=newLuminary.animate(sample(start,control,finish,t=>Math.min(1,.12+t*1.5)),options);
   let landingTimeout:number|undefined;
+  let landingFade:Animation|undefined;
   newAnimation.onfinish=()=>{
    corner?.classList.add('landing');
    trail.current?.classList.add("trail-fading");
+   // Crossfade the moving symbol into the resting symbol at the same point.
+   landingFade=newLuminary.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease',fill:'forwards'});
    landingTimeout=window.setTimeout(onComplete,1100);
   };
-  return()=>{window.clearTimeout(landingTimeout);corner?.classList.remove('landing');oldAnimation.cancel();newAnimation.cancel()};
+  const alignOnResize=()=>{
+   const nextStage=stage.current?.getBoundingClientRect();
+   const nextCorner=corner?.getBoundingClientRect();
+   if(!nextStage||!nextCorner)return;
+   if(Math.abs(nextCorner.left-nextStage.left-finish.x)>.5 ||
+      Math.abs(nextCorner.top-nextStage.top-finish.y)>.5 ||
+      Math.abs(nextCorner.width-size)>.5)onComplete();
+  };
+  window.addEventListener('resize',alignOnResize);
+  return()=>{
+   window.removeEventListener('resize',alignOnResize);
+   window.clearTimeout(landingTimeout);
+   corner?.classList.remove('landing');
+   landingFade?.cancel();
+   oldAnimation.cancel();
+   newAnimation.cancel();
+  };
  },[onComplete]);
- return <div className="celestial-journey" style={{top:origin.current.top,height:origin.current.height}} aria-hidden="true">
+ return <div ref={stage} className="celestial-journey" style={{top:origin.current.top,height:origin.current.height}} aria-hidden="true">
   <svg ref={trail} className="journey-aurora" viewBox={`0 0 ${window.innerWidth} ${window.innerHeight}`} preserveAspectRatio="none"><defs><linearGradient id="journey-aurora-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor="var(--island2)" stopOpacity="0"/><stop offset="48%" stopColor="var(--text)" stopOpacity=".58"/><stop offset="100%" stopColor="var(--grayscale-step1)" stopOpacity="0"/></linearGradient></defs><path ref={auroraGlow} className="aurora-glow" pathLength="1"/><path ref={auroraCore} className="aurora-core" pathLength="1"/><g ref={ornaments} className="orbit-markings"/></svg>
   <div ref={outgoing} className="journey-outgoing"><Celestial mode={fromMode}/></div>
   <div ref={incoming} className="journey-incoming"><Celestial mode={mode}/></div>
