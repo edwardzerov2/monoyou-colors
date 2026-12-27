@@ -17,7 +17,7 @@ export function Laboratory({palette,mode,lang,rotation}:{palette:string;mode:Mod
     ));
     return()=>animations.forEach(a=>a.cancel());
   },[palette,mode]);
-  const label=lang==='pt-BR'?'Laboratório alquímico com um golem de pedra, frascos, cristais e um livro aberto, nas cores da paleta selecionada.':lang==='es'?'Laboratorio alquímico con un gólem de piedra, frascos, cristales y un libro abierto, con los colores de la paleta seleccionada.':'An alchemical laboratory with a stone golem, flasks, crystals and an open book, in the selected palette colors.';
+  const label=lang==='pt-BR'?'Laboratório de alquimia nas cores da paleta escolhida, com um golem, frascos, cristais e um livro aberto.':lang==='es'?'Laboratorio alquímico con un gólem de piedra, frascos, cristales y un libro abierto, con los colores de la paleta seleccionada.':'An alchemical laboratory with a stone golem, flasks, crystals and an open book, in the selected palette colors.';
   return <div className="laboratory"><svg ref={scene} viewBox="0 0 640 510" role="img" aria-label={label}>
     <defs>
       <linearGradient id={`${id}-wall`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--base)"/><stop offset="1" stopColor="var(--surface0)" stopOpacity="0"/></linearGradient>
