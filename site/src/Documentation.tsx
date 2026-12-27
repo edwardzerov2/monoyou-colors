@@ -103,11 +103,19 @@ const guideCopy:Record<Language,GuideCopy> = {
 };
 
 type Props = {
-  lang:Language; mode:Mode; selected:string; families:readonly string[];
+  lang:Language; mode:Mode; selected:string; families:readonly {id:string;color:string}[];
   palette:{colors:Record<string,string>;grayscale:Record<string,string>};
   onSelect:(id:string)=>void; onCopy:(hex:string)=>void;
 };
 const titleCase=(value:string)=>value[0].toUpperCase()+value.slice(1);
+const treeNodes = [
+  ['cobalt',92,22],
+  ['slate',24,46], ['amethyst',160,46],
+  ['lagoon',24,94], ['rose',160,94],
+  ['crimson',92,108],
+  ['pine',24,142], ['copper',160,142],
+  ['amber',92,162],
+] as const;
 
 export function Documentation({lang,mode,selected,families,palette,onSelect,onCopy}:Props) {
   const t=guideCopy[lang];
@@ -119,15 +127,28 @@ export function Documentation({lang,mode,selected,families,palette,onSelect,onCo
         <h1>{t.title}</h1>
         <p className="guide-intro">{t.intro}</p>
       </div>
-      <label className="guide-picker">
-        <span>{t.palette} · {titleCase(mode)} / {mode==='helius'?t.light:t.dark}</span>
-        <span className="guide-picker-field">
-          <span className="guide-picker-swatch" style={{background:tokens.accent}} aria-hidden="true"/>
-          <select aria-label={t.palette} value={selected} onChange={event=>onSelect(event.target.value)}>
-            {families.map(id=><option key={id} value={id}>{titleCase(id)}</option>)}
-          </select>
-        </span>
-      </label>
+      <div className="guide-picker">
+        <div className="guide-tree" role="group" aria-label={t.palette}>
+          <svg className="guide-tree-lines" viewBox="0 0 184 184" aria-hidden="true" focusable="false">
+            <path d="M92 22 24 46 24 94 24 142 92 162 160 142 160 94 160 46 92 22
+              M92 22V162 M24 46H160 M24 94H160 M24 142H160
+              M24 46 92 108 160 46 M24 94 92 108 160 94 M24 142 92 108 160 142"/>
+          </svg>
+          {treeNodes.map(([id,x,y])=>{
+            const color=families.find(f=>f.id===id)?.color;
+            if(!color)return null;
+            return <button key={id} type="button" className="guide-tree-node" style={{left:x,top:y}}
+              onClick={()=>onSelect(id)} aria-label={titleCase(id)} aria-pressed={selected===id} title={titleCase(id)}>
+              <span style={{background:color}} aria-hidden="true"/>
+            </button>;
+          })}
+        </div>
+        <div className="guide-picker-caption">
+          <span>{t.palette}</span>
+          <strong aria-live="polite">{titleCase(selected)}</strong>
+          <small>{titleCase(mode)} · {mode==='helius'?t.light:t.dark}</small>
+        </div>
+      </div>
     </div>
 
     <section className="guide-anatomy">

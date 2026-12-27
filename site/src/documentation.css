@@ -2,10 +2,17 @@
 .guide-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;margin-bottom:42px}
 .guide-heading .eyebrow{margin-bottom:14px}
 .guide-intro{color:var(--muted);font-size:15px;max-width:630px;margin:16px 0 0}
-.guide-picker{flex:none;display:grid;gap:8px;color:var(--muted);font-size:12px;min-width:215px}
-.guide-picker-field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:0 12px;background:var(--panel)}
-.guide-picker-swatch{height:22px;width:22px;border-radius:5px;flex:none;border:1px solid var(--line)}
-.guide-picker select{width:100%;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}
+.guide-picker{flex:none;display:grid;grid-template-columns:184px minmax(0,1fr);align-items:center;gap:12px;width:min(100%,322px);color:var(--muted)}
+.guide-tree{position:relative;width:184px;height:184px;isolation:isolate}
+.guide-tree-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--metal);stroke-width:.9;stroke-linejoin:round;opacity:.5;pointer-events:none}
+.guide-tree-node{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;padding:0;border-radius:50%;z-index:1}
+.guide-tree-node>span{width:26px;height:26px;border-radius:50%;outline:1px solid transparent;outline-offset:4px;transition:transform 220ms var(--ease-transmute),outline-color 220ms var(--ease-transmute);box-shadow:0 0 0 1px var(--line)}
+.guide-tree-node[aria-pressed=true]>span{outline-color:var(--metal);outline-offset:5px;transform:scale(1.08);box-shadow:0 0 0 1px var(--ink)}
+.guide-tree-node:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.guide-picker-caption{display:grid;gap:4px;min-width:0;font-size:12px}
+.guide-picker-caption strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:24px;line-height:1.12;color:var(--ink);overflow-wrap:anywhere}
+.guide-picker-caption small{font-size:11px;line-height:1.45}
+@media(hover:hover){.guide-tree-node:hover>span{transform:scale(1.12);outline-color:var(--metal)}}
 .guide-anatomy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center;padding:30px 0 38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .guide-anatomy-copy .eyebrow{margin-bottom:12px;font-size:11px;letter-spacing:.08em}
 .guide-anatomy h2,.guide-group h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:25px}
@@ -51,5 +58,10 @@
 .guide-wheel-note{margin:12px 0 0}
 @media(hover:hover){.guide-token-copy:hover .guide-copy-label{color:var(--ink);text-decoration:underline}.guide-token-copy:hover .guide-token-swatch{outline:1px solid var(--metal);outline-offset:2px}}
 @media(max-width:900px){.guide-anatomy{gap:25px}.guide-token-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:660px){.token-guide{padding-block:36px 55px}.guide-heading{display:grid;gap:20px;margin-bottom:30px}.guide-picker{width:min(100%,280px)}.guide-anatomy{grid-template-columns:1fr;gap:20px;padding-block:24px}.guide-anatomy-copy>p.guide-note{margin-top:12px}.guide-groups{margin-top:25px;gap:25px}.guide-group{padding-bottom:22px}.guide-token-grid{gap:9px}}
+@media(max-width:660px){.token-guide{padding-block:36px 55px}.guide-heading{display:grid;gap:20px;margin-bottom:30px}.guide-picker{width:min(100%,322px)}.guide-anatomy{grid-template-columns:1fr;gap:20px;padding-block:24px}.guide-anatomy-copy>p.guide-note{margin-top:12px}.guide-groups{margin-top:25px;gap:25px}.guide-group{padding-bottom:22px}.guide-token-grid{gap:9px}}
 @media(max-width:480px){.guide-token-grid{grid-template-columns:1fr}.guide-token{padding:12px}.guide-window-body{padding:12px}.guide-window-island{padding:12px}.guide-window-layers span{padding:7px 2px}.guide-window code{font-size:9px}.guide-window-island>strong{font-size:16px}}
+
+/* Reserve the celestial corner rather than laying the controls over its sigil. */
+@media(min-width:901px){.guide-picker{margin-inline-end:clamp(68px,7vw,104px)}}
+@media(max-width:900px){.guide-heading{display:grid;gap:20px}}
+@media(max-width:420px){.guide-picker-caption strong{font-size:21px}}
