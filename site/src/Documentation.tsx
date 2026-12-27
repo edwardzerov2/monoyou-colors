@@ -111,9 +111,9 @@ const titleCase=(value:string)=>value[0].toUpperCase()+value.slice(1);
 const treeNodes = [
   ['cobalt',92,22],
   ['slate',24,46], ['amethyst',160,46],
-  ['lagoon',24,94], ['rose',160,94],
-  ['crimson',92,108],
-  ['pine',24,142], ['copper',160,142],
+  ['lagoon',24,92], ['rose',160,92],
+  ['crimson',92,92],
+  ['pine',24,138], ['copper',160,138],
   ['amber',92,162],
 ] as const;
 
@@ -130,9 +130,9 @@ export function Documentation({lang,mode,selected,families,palette,onSelect,onCo
       <div className="guide-picker">
         <div className="guide-tree" role="group" aria-label={t.palette}>
           <svg className="guide-tree-lines" viewBox="0 0 184 184" aria-hidden="true" focusable="false">
-            <path d="M92 22 24 46 24 94 24 142 92 162 160 142 160 94 160 46 92 22
-              M92 22V162 M24 46H160 M24 94H160 M24 142H160
-              M24 46 92 108 160 46 M24 94 92 108 160 94 M24 142 92 108 160 142"/>
+            <path d="M92 22 24 46 24 92 24 138 92 162 160 138 160 92 160 46 Z
+              M92 22V162 M24 46H160 M24 92H160 M24 138H160
+              M24 46 92 92 160 46 M24 138 92 92 160 138"/>
           </svg>
           {treeNodes.map(([id,x,y])=>{
             const color=families.find(f=>f.id===id)?.color;
