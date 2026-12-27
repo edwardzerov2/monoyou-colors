@@ -3,6 +3,7 @@ import {LanguagePicker} from './LanguagePicker';
 import {Sky,CelestialJourney} from './Sky';
 import {Laboratory} from './Laboratory';
 import {Documentation} from './Documentation';
+import {Ecosystem} from './Ecosystem';
 import {Celestial, AlchemyRing} from './Celestial';
 import {timeDefaults, detectLanguage, readPreference, savePreference, type Mode, type Language} from './preferences';
 import {createRoot} from 'react-dom/client';
@@ -150,7 +151,7 @@ function App(){
    <section className="philosophy"><div className="tonal-art" aria-hidden="true">{Object.values(p.grayscale).map(v=><span key={v} style={{background:v}}/>)}</div><div><h2>{t.principle}</h2><p>{t.principlebody}</p><a className="text-link" href="#docs">{t.docs} ↗</a></div></section></>;
   if(target==='about')return <section className="subpage about-page"><p className="eyebrow">MonoYou / {t.about}</p><h1>{t.aboutTitle}</h1><p>{t.aboutBody}</p><div className="about-copy"><p>{t.aboutPhilosophy}</p><p>{t.aboutArt}</p></div><a className="text-link" href="#apps">{t.apps} ↗</a></section>;
   if(target==='docs')return <Documentation lang={lang} mode={mode} selected={selected} families={families.map(([id,,color])=>({id,color}))} palette={p} onSelect={choosePalette} onCopy={copyColor}/>;
-  return <section className="subpage"><p className="eyebrow">MonoYou / {t.apps}</p><h1>{t.applications}</h1><p>{t.applicationsbody}</p><div className="application-grid">{[['↖',t.cursor,'monoyou-cursors'],['▰',t.folder,'monoyou-folders']].map(([symbol,name,repo])=><a key={repo} href={'https://github.com/edwardzerov2/'+repo} target="_blank" rel="noreferrer"><span className="app-art">{symbol}</span><h2>MonoYou {name}</h2><span>GitHub ↗</span></a>)}</div></section>;
+  return <Ecosystem lang={lang} title={t.applications} intro={t.applicationsbody} label={t.apps}/>;
  }
  return <div className="site-shell"><Sky mode={mode} journeying={journey!==null} journeyFromMode={journey?.fromMode}/>{journey&&<CelestialJourney key={journey.id} fromMode={journey.fromMode} mode={journey.mode} onComplete={finishJourney}/>}<a className="skip" href="#main">{t.explore}</a><header><a className="brand" href="#palettes"><span className="logo">m</span>monoyou</a><nav aria-label="Menu">{(['palettes','apps','docs','about'] as const).map(x=><a key={x} href={'#'+x} aria-current={page===x?'page':undefined}>{t[x]}</a>)}</nav><div className="header-tools"><div className="mode-picker" role="group" aria-label={lang==='pt-BR'?'Aparência':'Appearance'}>{(['helius','luna'] as const).map(m=><button key={m} aria-label={titleCase(m)} aria-pressed={mode===m} onClick={()=>changeMode(m)}><Celestial mode={m}/><span>{titleCase(m)}</span></button>)}</div><LanguagePicker value={lang} label={t.language} onChange={value=>{setLang(value);savePreference('language',value)}}/></div></header>
  <main id="main" className={pageMotion ? 'page-changing' : ''}>

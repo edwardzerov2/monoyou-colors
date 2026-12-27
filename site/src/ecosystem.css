@@ -1,0 +1,40 @@
+.ecosystem-page{padding-block:58px 70px}
+.ecosystem-heading{max-width:670px;margin-bottom:32px}
+.ecosystem-heading .eyebrow{margin:0 0 14px}
+.ecosystem-heading>p:last-child{color:var(--muted);font-size:15px;margin:16px 0 0}
+.ecosystem-controls{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.ecosystem-search-label{display:block;font-size:13px;font-weight:500;margin-bottom:8px;color:var(--ink)}
+.ecosystem-search{display:flex;align-items:center;gap:10px;max-width:520px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:0 12px;min-height:48px;color:var(--muted)}
+.ecosystem-search:focus-within{border-color:var(--metal);outline:1px solid var(--metal)}
+.ecosystem-search>svg{width:20px;height:20px;flex:none}
+.ecosystem-search input{width:100%;min-width:0;min-height:46px;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:14px}
+.ecosystem-search input::placeholder{color:var(--muted);opacity:1}
+.ecosystem-search input::-webkit-search-cancel-button{display:none}
+.ecosystem-search button{width:36px;min-height:40px;background:none;border:0;color:var(--muted);font-size:23px;padding:0;flex:none}
+.ecosystem-search button:hover{color:var(--ink)}
+.ecosystem-filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+.ecosystem-filter{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font-size:12px;white-space:nowrap}
+.ecosystem-filter span{font-family:ui-monospace,monospace;font-size:10px;color:var(--metal)}
+.ecosystem-filter[aria-pressed=true]{background:var(--panel);border-color:var(--metal);color:var(--ink)}
+.ecosystem-filter[aria-pressed=true] span{color:var(--ink)}
+@media(hover:hover){.ecosystem-filter:hover{color:var(--ink);border-color:var(--metal)}}
+.ecosystem-result-bar{margin:20px 0 12px;color:var(--muted);font-size:13px}
+.ecosystem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ecosystem-card{display:flex;flex-direction:column;min-width:0;min-height:178px;padding:19px;border:1px solid var(--line);background:var(--panel);border-radius:11px}
+.ecosystem-card-header{display:flex;align-items:center;gap:13px}
+.ecosystem-icon{display:grid;place-items:center;width:46px;height:46px;flex:none;background:var(--base);color:var(--text);border:1px solid var(--line);border-radius:10px}
+.ecosystem-icon svg{width:25px;height:25px}
+.ecosystem-category{display:block;font-size:10px;letter-spacing:.035em;color:var(--metal);margin-bottom:4px}
+.ecosystem-card h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.2;letter-spacing:-.45px;font-weight:400;overflow-wrap:anywhere}
+.ecosystem-card>p{margin:12px 0 14px;color:var(--muted);font-size:13px;line-height:1.6;flex:1}
+.ecosystem-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:9px}
+.ecosystem-repository{font-size:12px;color:var(--metal);display:inline-flex;gap:7px;align-items:center;min-height:39px;padding-inline:2px}
+.ecosystem-repository:hover{text-decoration:underline;color:var(--ink)}
+.ecosystem-pending{font-size:11px;color:var(--muted);min-height:39px;display:inline-flex;align-items:center}
+.ecosystem-empty{display:grid;justify-items:start;gap:10px;border:1px dashed var(--line);border-radius:11px;padding:30px;color:var(--muted)}
+.ecosystem-empty h2{color:var(--ink);font-size:20px;margin:0}
+.ecosystem-empty p{margin:0;font-size:14px}
+.ecosystem-note{margin:22px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:1000px){.ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.ecosystem-page{padding-block:36px 55px}.ecosystem-heading{margin-bottom:24px}.ecosystem-controls{padding-block:18px}.ecosystem-filters{gap:6px}.ecosystem-filter{padding:7px 10px;min-height:44px}.ecosystem-card{padding:15px;min-height:158px}}
+@media(max-width:520px){.ecosystem-grid{grid-template-columns:1fr;gap:9px}.ecosystem-card{min-height:0}.ecosystem-card h2{font-size:20px}.ecosystem-card>p{margin:10px 0 8px}}
