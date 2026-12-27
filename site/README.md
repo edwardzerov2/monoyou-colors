@@ -17,4 +17,4 @@ npm run build
 
 The build writes the site entry point to the repository root and bundled files to `../hub-assets/`, ready for GitHub Pages configured to publish the repository root.
 
-The app supports Portuguese and English, automatic local-time mode selection, palette links, token copying and CSS export. Reduced motion is respected.
+The app supports Portuguese, English and Spanish, automatic local-time mode selection, palette links, token copying and CSS export. The documentation guide describes all 18 tokens with live swatches and HEX values. Reduced motion is respected.

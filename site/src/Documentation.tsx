@@ -1,0 +1,186 @@
+import type {Language, Mode} from './preferences';
+import './documentation.css';
+
+const groups = [
+  {id:'text', keys:['accent','text','subtext']},
+  {id:'overlays', keys:['overlay2','overlay1','overlay0']},
+  {id:'surfaces', keys:['surface2','surface1','surface0']},
+  {id:'islands', keys:['base','island1','island2']},
+  {id:'grayscale', keys:['step1','step2','step3','step4','step5','step6']},
+] as const;
+type Group = typeof groups[number]['id'];
+type Key = typeof groups[number]['keys'][number];
+
+type GuideCopy = {
+  docs:string; title:string; intro:string; palette:string; light:string; dark:string;
+  anatomy:string; anatomyBody:string; example:string; content:string; support:string;
+  available:string; unavailable:string; exampleNote:string; wheelNote:string;
+  copy:string; back:string; groupTitles:Record<Group,string>;
+  groupNotes:Record<Group,string>; roles:Record<Key,string>;
+};
+const guideCopy:Record<Language,GuideCopy> = {
+  'pt-BR': {
+    docs:'Documentação', title:'Cada tom tem um papel.',
+    intro:'As mesmas 18 chaves organizam todas as paletas MonoYou. Conheça suas funções e experimente os valores na família de cores escolhida.',
+    palette:'Paleta', light:'modo claro', dark:'modo escuro',
+    anatomy:'A anatomia de uma interface',
+    anatomyBody:'A base define o fundo; as ilhas organizam controles e caixas. As superfícies e sobreposições criam níveis de contraste sem fugir da família de cores.',
+    example:'Janela de exemplo', content:'Conteúdo principal', support:'Informações de apoio',
+    available:'Disponível', unavailable:'Indisponível',
+    exampleNote:'A aparência de um controle indisponível é acompanhada de um estado explícito, não apenas de uma mudança de cor.',
+    wheelNote:'As cores da roda cromática identificam as famílias; não são os valores da chave accent.',
+    copy:'Copiar', back:'Voltar às paletas',
+    groupTitles:{text:'Textos e destaques',overlays:'Sobreposições',surfaces:'Superfícies',islands:'Base e ilhas',grayscale:'Escala de cinza'},
+    groupNotes:{
+      text:'Destaques e hierarquia do conteúdo.',
+      overlays:'Níveis de sobreposição, do mais contrastante ao mais sutil.',
+      surfaces:'Camadas de superfície com diferentes níveis de contraste.',
+      islands:'O fundo principal e os elementos que ocupam a janela.',
+      grayscale:'Seis tons com contraste crescente em relação à base.',
+    },
+    roles:{
+      accent:'Destaques visuais.', text:'Texto principal.', subtext:'Textos secundários e de apoio.',
+      overlay2:'Sobreposição de maior contraste.', overlay1:'Sobreposição intermediária.', overlay0:'Sobreposição mais sutil.',
+      surface2:'Superfície de maior contraste.', surface1:'Superfície intermediária.', surface0:'Superfície mais sutil.',
+      base:'Fundo principal da janela.', island1:'Botões e seções em caixas.', island2:'Diferencia visualmente elementos desabilitados ou indisponíveis.',
+      step1:'Menor contraste.', step2:'Contraste baixo.', step3:'Contraste médio-baixo.', step4:'Contraste médio-alto.', step5:'Contraste alto.', step6:'Maior contraste.',
+    },
+  },
+  en: {
+    docs:'Documentation',title:'Every shade has a role.',
+    intro:'The same 18 keys organize every MonoYou palette. Explore their roles and try the values in your chosen color family.',
+    palette:'Palette',light:'light mode',dark:'dark mode',
+    anatomy:'The anatomy of an interface',
+    anatomyBody:'The base sets the background; islands organize controls and boxed sections. Surfaces and overlays create levels of contrast within the same color family.',
+    example:'Example window',content:'Primary content',support:'Supporting information',
+    available:'Available',unavailable:'Unavailable',
+    exampleNote:'An unavailable control has an explicit state label as well as a different background.',
+    wheelNote:'The chromatic wheel identifies color families; its samples are not the accent token values.',
+    copy:'Copy',back:'Back to palettes',
+    groupTitles:{text:'Text and accents',overlays:'Overlays',surfaces:'Surfaces',islands:'Base and islands',grayscale:'Grayscale'},
+    groupNotes:{
+      text:'Highlights and content hierarchy.',
+      overlays:'Overlay levels, from the strongest contrast to the most subtle.',
+      surfaces:'Layered surfaces with different levels of contrast.',
+      islands:'The main background and the elements within the window.',
+      grayscale:'Six tones of increasing contrast against base.',
+    },
+    roles:{
+      accent:'Visual highlights.',text:'Primary text.',subtext:'Secondary and supporting text.',
+      overlay2:'Highest-contrast overlay.',overlay1:'Intermediate overlay.',overlay0:'Most subtle overlay.',
+      surface2:'Highest-contrast layered surface.',surface1:'Intermediate layered surface.',surface0:'Most subtle layered surface.',
+      base:'Main window background.',island1:'Buttons and boxed sections.',island2:'Visually distinguishes disabled or unavailable elements.',
+      step1:'Lowest contrast.',step2:'Low contrast.',step3:'Medium-low contrast.',step4:'Medium-high contrast.',step5:'High contrast.',step6:'Highest contrast.',
+    },
+  },
+  es: {
+    docs:'Documentación',title:'Cada tono tiene un papel.',
+    intro:'Las mismas 18 claves organizan todas las paletas MonoYou. Conoce sus funciones y prueba los valores de la familia de colores elegida.',
+    palette:'Paleta',light:'modo claro',dark:'modo oscuro',
+    anatomy:'La anatomía de una interfaz',
+    anatomyBody:'La base define el fondo; las islas organizan los controles y recuadros. Las superficies y superposiciones crean niveles de contraste dentro de la misma familia de colores.',
+    example:'Ventana de ejemplo',content:'Contenido principal',support:'Información de apoyo',
+    available:'Disponible',unavailable:'No disponible',
+    exampleNote:'Un control no disponible tiene una etiqueta de estado explícita, además de un fondo diferente.',
+    wheelNote:'La rueda cromática identifica las familias de colores; sus muestras no son los valores del token accent.',
+    copy:'Copiar',back:'Volver a las paletas',
+    groupTitles:{text:'Textos y destacados',overlays:'Superposiciones',surfaces:'Superficies',islands:'Base e islas',grayscale:'Escala de grises'},
+    groupNotes:{
+      text:'Destacados y jerarquía del contenido.',
+      overlays:'Niveles de superposición, del mayor contraste al más sutil.',
+      surfaces:'Superficies en capas con distintos niveles de contraste.',
+      islands:'El fondo principal y los elementos dentro de la ventana.',
+      grayscale:'Seis tonos de contraste creciente respecto a base.',
+    },
+    roles:{
+      accent:'Destacados visuales.',text:'Texto principal.',subtext:'Textos secundarios y de apoyo.',
+      overlay2:'Superposición de mayor contraste.',overlay1:'Superposición intermedia.',overlay0:'Superposición más sutil.',
+      surface2:'Superficie de mayor contraste.',surface1:'Superficie intermedia.',surface0:'Superficie más sutil.',
+      base:'Fondo principal de la ventana.',island1:'Botones y secciones en recuadros.',island2:'Distingue visualmente los elementos deshabilitados o no disponibles.',
+      step1:'Menor contraste.',step2:'Contraste bajo.',step3:'Contraste medio-bajo.',step4:'Contraste medio-alto.',step5:'Contraste alto.',step6:'Mayor contraste.',
+    },
+  },
+};
+
+type Props = {
+  lang:Language; mode:Mode; selected:string; families:readonly string[];
+  palette:{colors:Record<string,string>;grayscale:Record<string,string>};
+  onSelect:(id:string)=>void; onCopy:(hex:string)=>void;
+};
+const titleCase=(value:string)=>value[0].toUpperCase()+value.slice(1);
+
+export function Documentation({lang,mode,selected,families,palette,onSelect,onCopy}:Props) {
+  const t=guideCopy[lang];
+  const tokens={...palette.colors,...palette.grayscale};
+  return <section className="subpage token-guide">
+    <div className="guide-heading">
+      <div>
+        <p className="eyebrow">MonoYou / {t.docs}</p>
+        <h1>{t.title}</h1>
+        <p className="guide-intro">{t.intro}</p>
+      </div>
+      <label className="guide-picker">
+        <span>{t.palette} · {titleCase(mode)} / {mode==='helius'?t.light:t.dark}</span>
+        <span className="guide-picker-field">
+          <span className="guide-picker-swatch" style={{background:tokens.accent}} aria-hidden="true"/>
+          <select aria-label={t.palette} value={selected} onChange={event=>onSelect(event.target.value)}>
+            {families.map(id=><option key={id} value={id}>{titleCase(id)}</option>)}
+          </select>
+        </span>
+      </label>
+    </div>
+
+    <section className="guide-anatomy">
+      <div className="guide-anatomy-copy">
+        <p className="eyebrow">Helius / Luna</p>
+        <h2>{t.anatomy}</h2>
+        <p>{t.anatomyBody}</p>
+        <p className="guide-note">{t.exampleNote}</p>
+      </div>
+      <div className="guide-window">
+        <div className="guide-window-bar">
+          <div className="guide-window-dots" aria-hidden="true"><i/><i/><i/></div>
+          <span>{t.example}</span><code>base</code>
+        </div>
+        <div className="guide-window-body">
+          <div className="guide-window-island">
+            <div className="guide-window-label"><span className="guide-accent-dot"/><code>accent</code><code className="guide-island-label">island1</code></div>
+            <strong>{t.content}</strong><code className="guide-text-label">text</code>
+            <p>{t.support} <code>subtext</code></p>
+            <div className="guide-window-controls">
+              <span className="guide-demo-control">{t.available}<code>island1</code></span>
+              <span className="guide-demo-control guide-demo-disabled">{t.unavailable}<code>island2</code></span>
+            </div>
+          </div>
+          <div className="guide-window-layers">
+            {(['surface0','surface1','surface2'] as const).map(key=><span key={key} style={{background:`var(--${key})`}}><code>{key}</code></span>)}
+          </div>
+          <div className="guide-window-overlays">
+            {(['overlay0','overlay1','overlay2'] as const).map(key=><span key={key}><i style={{background:`var(--${key})`}}/><code>{key}</code></span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div className="guide-groups">
+      {groups.map((group,index)=><section className="guide-group" key={group.id}>
+        <div className="guide-group-heading">
+          <span className="guide-number">{String(index+1).padStart(2,'0')}</span>
+          <div><h2>{t.groupTitles[group.id]}</h2><p>{t.groupNotes[group.id]}</p></div>
+        </div>
+        <div className="guide-token-grid">
+          {group.keys.map(key=><article className="guide-token" key={key}>
+            <button className="guide-token-copy" type="button" onClick={()=>onCopy(tokens[key])} aria-label={`${t.copy} ${key} ${tokens[key]}`}>
+              <span className="guide-token-swatch" style={{background:tokens[key]}} aria-hidden="true"/>
+              <span className="guide-token-value"><code>{key}</code><small>{tokens[key]}</small></span>
+              <span className="guide-copy-label">{t.copy}<span aria-hidden="true"> ↗</span></span>
+            </button>
+            <p>{t.roles[key]}</p>
+          </article>)}
+        </div>
+        {group.id==='text'&&<p className="guide-wheel-note">{t.wheelNote}</p>}
+      </section>)}
+    </div>
+    <a className="text-link" href="#palettes">{t.back} ↗</a>
+  </section>;
+}
