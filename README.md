@@ -8,7 +8,7 @@ MonoYou is a monochromatic color system for desktop environments, window manager
 
 I wanted a palette that could follow me across different applications without making each of them look like something entirely different. The idea is simple: pick a hue, let the rest of the interface follow, and keep the visual noise to a minimum.
 
-[**Explore the laboratory**](https://edwardzerov2.github.io/monoyou-colors/)
+[**Explore the laboratory**](https://edwardzerov2.github.io/monoyou/)
 
 ## Helius & Luna
 
