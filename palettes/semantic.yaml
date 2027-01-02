@@ -1,0 +1,46 @@
+# Application theme reference. The Helius and Luna interface palettes are unchanged.
+# Values are taken from grayscale.step6 of each corresponding color family.
+# The selected monochromatic palette still supplies base, text and other interface roles.
+name: MonoYou Semantic
+version: 2.0.0
+scope: application-themes
+step:
+  helius: step6
+  luna: step6
+
+colors:
+  red:
+    family: crimson
+    ansi: 1
+    helius: "#5B4442"
+    luna: "#CCC1C0"
+
+  green:
+    family: pine
+    ansi: 2
+    helius: "#404F40"
+    luna: "#BFC6BF"
+
+  yellow:
+    family: amber
+    ansi: 3
+    helius: "#4D4C38"
+    luna: "#C5C4BC"
+
+  blue:
+    family: cobalt
+    ansi: 4
+    helius: "#424B5C"
+    luna: "#C0C4CC"
+
+  magenta:
+    family: amethyst
+    ansi: 5
+    helius: "#4E4659"
+    luna: "#C6C2CA"
+
+  cyan:
+    family: lagoon
+    ansi: 6
+    helius: "#37504D"
+    luna: "#BCC7C5"
